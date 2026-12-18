@@ -14,3 +14,7 @@ Install the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS
 ## Test kit (not in the release zip)
 
 `test-kit/` — `/function eddtest:kit` for bow, crystals, portal frames. `/function eddtest:replay_defeat` in the End. See `test-kit/README.md`.
+
+## Problems
+
+[Report a problem](https://github.com/MadCat-G/EnderDragonDrops-LTS/issues) on GitHub.
