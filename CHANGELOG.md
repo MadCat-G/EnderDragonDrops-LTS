@@ -8,4 +8,7 @@
 - Fix animation timer running once per killer (now once per tick)
 - Select the portal detector by tag instead of CustomName; Elytra uses `count`
 - Replace Dimension NBT check with `if dimension minecraft:the_end`
-- Elytra spawns with a slow fall and white particles (expand for 2s after landing, then stop)
+- Elytra slow-falls with `Motion` (smooth client interp), white dust, 2s expand particles
+- Sounds: evoker on egg, illusioner every 3s while falling, bell on expand
+- Fountain ready: clear egg under detector then single `~-4` portal check; `destroy` keeps old egg falling
+- Land via detector stand Y marker; tag Elytra by item id after `destroy`
