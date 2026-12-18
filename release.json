@@ -5,5 +5,13 @@
   "mcmeta": {
     "min_format": 94,
     "max_format": 129
+  },
+  "modrinth": {
+    "project_id": "bCYs0EFR",
+    "game_versions": [
+      "1.21.11",
+      "26.4"
+    ],
+    "version_type": "release"
   }
 }
