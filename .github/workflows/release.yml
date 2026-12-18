@@ -1,0 +1,53 @@
+name: Release
+
+# Push a tag like v4.4.0-mc26.4 to publish a GitHub Release with the zip attached,
+# then (if release.json has a "modrinth" block and the MODRINTH_TOKEN secret exists) a Modrinth version.
+# The tag must match release.json (version + minecraft); the build fails otherwise.
+on:
+  push:
+    tags: ["v*-mc*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Validate pack and tag
+        run: python scripts/build.py check --tag "${GITHUB_REF_NAME}"
+      - name: Build zip
+        run: python scripts/build.py build
+      - name: Extract release notes
+        run: python scripts/build.py notes > release-notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/*.zip \
+            --title "${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md
+
+  # A separate job, so "Re-run failed jobs" retries only the Modrinth upload if it fails.
+  # It uploads the zips attached to the GitHub Release, so both places get the same files.
+  modrinth:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Download the release zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${GITHUB_REF_NAME}" --pattern "*.zip" --dir dist
+      - name: Publish to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: python scripts/modrinth.py --tag "${GITHUB_REF_NAME}" --optional
