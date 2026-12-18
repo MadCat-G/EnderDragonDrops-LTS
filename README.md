@@ -1,6 +1,6 @@
 # Ender Dragon Drops (LTS) — Minecraft 1.20.1
 
-Branch `mc/1.20.1` of [EnderDragonDrops-LTS](https://github.com/MadCat-G/EnderDragonDrops-LTS). For **1.21.11–26.4** use `master`.
+Branch `mc/1.20.1-do-not-merge` (**do not merge into master**) of [EnderDragonDrops-LTS](https://github.com/MadCat-G/EnderDragonDrops-LTS). For **1.21.11–26.4** use `master`.
 
 After the Ender Dragon dies, a dragon egg and an Elytra appear on the exit portal (with a short particle animation). Vanilla only places an egg on the first kill; this pack does it every time.
 
@@ -15,6 +15,14 @@ Install the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS
 
 `test-kit/` — `/function eddtest:kit` for bow, crystals, portal frames. `/function eddtest:replay_defeat` in the End. See `test-kit/README.md`.
 
+## Download
+
+Pick the zip that matches your Minecraft version from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases).
+
 ## Problems
 
 [Report a problem](https://github.com/MadCat-G/EnderDragonDrops-LTS/issues) on GitHub.
+
+## License
+
+Apache-2.0

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1 (mc/1.20.1-do-not-merge)
+
+- Install/uninstall banners and README include Report a problem → GitHub Issues
+- Branch renamed to signal it must not be merged into master
+
 ## 3.0.0 (mc/1.20.1)
 
 - Port of LTS 3.0.0 features to Minecraft **1.20.1** (`pack_format` 15)
