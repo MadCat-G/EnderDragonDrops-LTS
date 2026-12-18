@@ -1,4 +1,7 @@
 # MadCat | eddtest:tick
-# Crystal-shot arrows clearing iron bar cages (portal brush removed on 1.20.1)
+# Portal brush use + crystal-shot arrows clearing iron bar cages
+
+execute as @a[scores={eddtest.use=1..}] at @s run function eddtest:brush_use
+scoreboard players set @a eddtest.use 0
 
 execute as @e[type=minecraft:arrow,tag=eddtest.crystal_shot] at @s run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 minecraft:air replace minecraft:iron_bars
