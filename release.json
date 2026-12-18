@@ -1,9 +1,8 @@
 {
   "name": "EnderDragonDrops",
   "version": "3.0.0",
-  "minecraft": "26.4",
+  "minecraft": "1.20.1",
   "mcmeta": {
-    "min_format": 94,
-    "max_format": 129
+    "pack_format": 15
   }
 }

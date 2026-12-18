@@ -1,10 +1,10 @@
-# EDD test kit
+# EDD test kit (1.20.1)
 
-Separate datapack for verifying [Ender Dragon Drops](https://github.com/MadCat-G/EnderDragonDrops-LTS). **Not** included in the release zip.
+Separate datapack for verifying Ender Dragon Drops on **Minecraft 1.20.1**. **Not** in the release zip.
 
 ## Install
 
-Copy or symlink this `test-kit` folder into the world’s `datapacks/` next to `EnderDragonDrops-mc26.4.zip` (or the pack folder), then `/reload`.
+Copy this `test-kit` folder into the world’s `datapacks/` next to `EnderDragonDrops-mc1.20.1.zip`, then `/reload`.
 
 ## Use
 
@@ -12,30 +12,20 @@ Copy or symlink this `test-kit` folder into the world’s `datapacks/` next to `
 /function eddtest:kit
 ```
 
-Gives:
-
-| Item | Purpose |
-|---|---|
-| End Portal Brush (carrot on a stick) | Right-click a block to `setblock` it to `end_portal`. Paint a 3×3 and walk in. |
-| “Dragon Slayer” bow (Power 255, Infinity) + 1 arrow | Kill the dragon quickly after crystals are down |
-| 16 end crystals | Respawn the dragon (4 on the exit portal rim per fight) |
-
-The brush replaces frame/eye building — flat worlds and creative tests do not need a real frame ring.
-
-Replay the **full** defeat sequence (detector → egg → slow Elytra → portal particles). Stand in the End near the exit portal:
+Gives Dragon Slayer bow, arrow, end crystals, portal frames/eyes.
 
 ```
 /function eddtest:replay_defeat
 ```
 
-That sets `EDK.detect` and resets `EDD.Anim` so `dragondrops:loop` runs `defeated` the same way as a real kill.
-
-Clear pillar crystals before shooting the dragon:
+Re-runs the defeat sequence (in the End at the exit portal).
 
 ```
 /function eddtest:clear_crystals
 ```
 
-That summons a falling arrow above each `end_crystal`. Those arrows clear `iron_bars` in a 3×3×3 as they fall so caged pillar crystals still get hit. Do **not** run it after you place the four rim crystals to respawn the dragon.
+Arrows at every end crystal (strips nearby iron bars as they fall).
 
-Creative / cheats / op required. Do not use this kit on a survival server.
+The End Portal Brush from newer kit versions is not on 1.20.1 (item components). Use frames/eyes or creative `setblock` for portals.
+
+Creative / cheats / op required.
