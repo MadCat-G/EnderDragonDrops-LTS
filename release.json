@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "minecraft": "26.4",
   "mcmeta": {
-    "min_format": 129,
+    "min_format": 94,
     "max_format": 129
   }
 }

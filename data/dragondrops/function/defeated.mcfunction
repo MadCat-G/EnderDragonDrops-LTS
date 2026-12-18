@@ -10,7 +10,7 @@ scoreboard players add EDD.Anim EDK.detect 1
 execute as @e[type=armor_stand,tag=EDD.landed] at @s if block ~1 ~-4 ~ minecraft:end_portal run tag @s add EDD.ready
 
 execute if score EDD.Anim EDK.detect matches 100 as @e[type=armor_stand,tag=EDD.ready] at @s run setblock ~ ~ ~ minecraft:dragon_egg destroy
-execute if score EDD.Anim EDK.detect matches 100 as @e[type=armor_stand,tag=EDD.ready] at @s run summon minecraft:item ~ ~2 ~ {Item:{id:"minecraft:elytra",count:1}}
+execute if score EDD.Anim EDK.detect matches 100 as @e[type=armor_stand,tag=EDD.ready] at @s run function dragondrops:spawn_elytra
 execute if score EDD.Anim EDK.detect matches 102 run tag @e[type=armor_stand,tag=EDD.ready] add EDD.done
 
 execute as @e[type=armor_stand,tag=EDD.landed] at @s run particle minecraft:portal 0 ~-1 0 1 ~2 1 1 1200 force

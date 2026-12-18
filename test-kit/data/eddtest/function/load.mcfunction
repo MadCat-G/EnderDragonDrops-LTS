@@ -1,4 +1,7 @@
 # MadCat | eddtest:load
-# Announce the test kit; nothing is given until /function eddtest:kit
+# Scoreboards for the portal brush; gear is given by /function eddtest:kit
 
-tellraw @a [{text:"EDD test kit loaded. Run ",color:"gray"},{text:"/function eddtest:kit",color:"aqua"},{text:" for portal frames, a dragon-slayer bow and end crystals.",color:"gray"}]
+scoreboard objectives add eddtest.use minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add eddtest.ray dummy
+
+tellraw @a [{text:"EDD test kit loaded. Run ",color:"gray"},{text:"/function eddtest:kit",color:"aqua"},{text:" for the portal brush, dragon-slayer bow and end crystals.",color:"gray"}]

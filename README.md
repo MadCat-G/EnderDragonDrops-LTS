@@ -4,7 +4,7 @@ After the Ender Dragon dies, a dragon egg and an Elytra appear on the exit porta
 
 | | |
 |---|---|
-| Minecraft | 26.4 (see Releases for other targets as they ship) |
+| Minecraft | **1.21.11–26.4** (zip label `26.4`; see Releases for other targets as they ship) |
 | Namespace | `dragondrops` |
 | Legacy | [EnderDragonDropsV2-Data-Pack](https://github.com/MadCat-G/EnderDragonDropsV2-Data-Pack) (1.15–1.18) |
 
@@ -20,4 +20,4 @@ More MadCat data packs: https://github.com/MadCat-G
 /function eddtest:kit
 ```
 
-It gives end portal frames and eyes of ender, a one-shot Power bow, end crystals to respawn the dragon, and prints short instructions. See `test-kit/README.md`.
+It gives an End Portal Brush (right-click blocks into `end_portal`), a one-shot Power bow, end crystals to respawn the dragon, and prints short instructions. See `test-kit/README.md`.
