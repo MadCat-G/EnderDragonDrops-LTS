@@ -1,7 +1,6 @@
 {
   "pack": {
-    "description": "EDD test kit — portal brush, dragon-slayer bow, end crystals (not for survival play)",
-    "min_format": 94,
-    "max_format": 129
+    "pack_format": 15,
+    "description": "EDD test kit — bow, crystals, defeat replay (1.20.1; not for survival)"
   }
 }
