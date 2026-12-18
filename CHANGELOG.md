@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1
+
+- Install/uninstall banners and README include Report a problem → GitHub Issues
+
 ## 3.0.0
 
 - First LTS release for Minecraft 26.4 (successor to EnderDragonDropsV2)

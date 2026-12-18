@@ -22,6 +22,14 @@ More MadCat data packs: https://github.com/MadCat-G
 
 It gives an End Portal Brush (right-click blocks into `end_portal`), a one-shot Power bow, end crystals to respawn the dragon, and prints short instructions. See `test-kit/README.md`.
 
+## Download
+
+Pick the zip that matches your Minecraft version from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases).
+
 ## Problems
 
 [Report a problem](https://github.com/MadCat-G/EnderDragonDrops-LTS/issues) on GitHub.
+
+## License
+
+Apache-2.0
