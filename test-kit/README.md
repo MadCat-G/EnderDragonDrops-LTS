@@ -6,28 +6,22 @@ Separate datapack for verifying Ender Dragon Drops on **Minecraft 1.20.1**. **No
 
 Copy this `test-kit` folder into the world’s `datapacks/` next to `EnderDragonDrops-mc1.20.1.zip`, then `/reload`.
 
-## Use
+## Commands you run
 
-```
-/function eddtest:kit
-```
+Only these three (also printed on `/reload`):
 
-| Item | Purpose |
+| Command | What it does |
 |---|---|
-| End Portal Brush (carrot on a stick) | Right-click a block to `setblock` it to `end_portal`. Paint a 3×3 and walk in. (NBT tag `eddtest.portal_brush`, not item components.) |
-| “Dragon Slayer” bow (Power 255, Infinity) + 1 arrow | Kill the dragon quickly after crystals are down |
-| 16 end crystals | Respawn the dragon (4 on the exit portal rim per fight) |
+| `/function eddtest:kit` | Gives brush, bow, crystals |
+| `/function eddtest:clear_crystals` | Arrows at pillar crystals (strips nearby iron bars) |
+| `/function eddtest:replay_defeat` | Replays egg + Elytra (must be in the End) |
 
-```
-/function eddtest:replay_defeat
-```
+Everything else under `eddtest:` (`brush_use`, `*_run`, …) is internal — tick/brush call those for you.
 
-Re-runs the defeat sequence (in the End at the exit portal).
-
-```
-/function eddtest:clear_crystals
-```
-
-Arrows at every end crystal (strips nearby iron bars as they fall).
+| Item from `kit` | Purpose |
+|---|---|
+| End Portal Brush (carrot on a stick) | Right-click to paint `end_portal` (NBT tag, not components) |
+| “Dragon Slayer” bow + arrow | Kill the dragon after crystals are down |
+| 16 end crystals | Respawn (4 on the exit portal rim) |
 
 Creative / cheats / op required.
