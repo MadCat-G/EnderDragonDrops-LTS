@@ -19,10 +19,10 @@ release.json (see the template):
     variants    optional. {"easy": {"dir": "variants/easy", "description_suffix": " - Easy"}}
                 A variant is the base pack with the files of its dir laid over it. It becomes its own zip.
     include     optional list of top-level paths to ship (default: pack.mcmeta, pack.png, data, LICENSE*)
-    modrinth    optional, used by scripts/modrinth.py: {"project_id": "AABBCCDD",
+    modrinth    optional, used by the release workflow: {"project_id": "AABBCCDD",
                 "game_versions": ["26.3", "26.4"], "version_type": "release",
-                "variants": "files"}  ("files": one Modrinth version with every zip attached, the default;
-                "versions": one Modrinth version per zip)
+                "variants": "files"}  ("files": one Modrinth version with every zip attached.
+                "versions" is reserved and the workflow rejects it.)
                 game_versions lists every Minecraft version this zip was tested on; it must include "minecraft".
 
 Nothing outside the include list is shipped: scripts/, .github/, release.json and CHANGELOG.md stay in the repository.
@@ -126,7 +126,7 @@ def load_manifest(root, rep):
 
 
 def check_modrinth(manifest, rep):
-    """Offline checks of the optional "modrinth" block (scripts/modrinth.py asks the API for the rest)."""
+    """Offline checks of the optional "modrinth" block (the release workflow publishes from it)."""
     mr = manifest.get("modrinth")
     if mr is None:
         return

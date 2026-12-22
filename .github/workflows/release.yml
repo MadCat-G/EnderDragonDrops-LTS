@@ -43,11 +43,73 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
+      - name: Validate pack and tag
+        run: python scripts/build.py check --tag "${GITHUB_REF_NAME}"
+      - name: Read Modrinth settings
+        id: modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+
+          manifest = json.loads(Path("release.json").read_text(encoding="utf-8"))
+          mr = manifest.get("modrinth")
+          out = Path(os.environ["GITHUB_OUTPUT"])
+
+          def write(**kwargs):
+              with out.open("a", encoding="utf-8") as fh:
+                  for key, value in kwargs.items():
+                      text = str(value)
+                      if "\n" in text:
+                          fh.write(f"{key}<<EOF\n{text}\nEOF\n")
+                      else:
+                          fh.write(f"{key}={text}\n")
+
+          if not mr:
+              print("release.json has no 'modrinth' block: nothing to publish.")
+              write(publish="false")
+              sys.exit(0)
+          if not os.environ.get("MODRINTH_TOKEN"):
+              print("::warning::MODRINTH_TOKEN is not set; skipping the Modrinth upload.")
+              write(publish="false")
+              sys.exit(0)
+          if mr.get("variants", "files") == "versions":
+              print("ERROR: modrinth.variants 'versions' is not supported by this workflow.")
+              sys.exit(1)
+
+          versions = mr.get("game_versions") or [manifest["minecraft"]]
+          write(
+              publish="true",
+              project_id=mr["project_id"],
+              version=f"{manifest['version']}+mc{manifest['minecraft']}",
+              name=f"{manifest['name']} {manifest['version']} for Minecraft {manifest['minecraft']}",
+              version_type=mr.get("version_type", "release"),
+              featured="true" if mr.get("featured") else "false",
+              game_versions="\n".join(versions),
+          )
+          PY
       - name: Download the release zips
+        if: steps.modrinth.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download "${GITHUB_REF_NAME}" --pattern "*.zip" --dir dist
+      - name: Extract release notes
+        if: steps.modrinth.outputs.publish == 'true'
+        run: python scripts/build.py notes > release-notes.md
       - name: Publish to Modrinth
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-        run: python scripts/modrinth.py --tag "${GITHUB_REF_NAME}" --optional
+        if: steps.modrinth.outputs.publish == 'true'
+        uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          files: dist/*.zip
+          loaders: datapack
+          game-versions: ${{ steps.modrinth.outputs.game_versions }}
+          game-version-filter: none
+          name: ${{ steps.modrinth.outputs.name }}
+          version: ${{ steps.modrinth.outputs.version }}
+          version-type: ${{ steps.modrinth.outputs.version_type }}
+          changelog-file: release-notes.md
+          modrinth-id: ${{ steps.modrinth.outputs.project_id }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          modrinth-featured: ${{ steps.modrinth.outputs.featured }}
