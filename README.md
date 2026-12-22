@@ -1,19 +1,25 @@
-# Ender Dragon Drops (LTS) — Minecraft 1.20.1
+# Ender Dragon Drops (LTS)
 
-Branch `mc/1.20.1` of [EnderDragonDrops-LTS](https://github.com/MadCat-G/EnderDragonDrops-LTS). For **1.21.11–26.4** use `master`.
+This is a data pack that lets players add extra rewards for defeating the Ender Dragon. After the fight, another dragon egg and an Elytra appear for players to collect. Vanilla only leaves an egg after the first kill. These rewards show up every time.
 
-After the Ender Dragon dies, a dragon egg and an Elytra appear on the exit portal (with a short particle animation). Vanilla only places an egg on the first kill; this pack does it every time.
+This data pack is compatible with Minecraft versions 1.20.1 and 1.21.11 through 26.4. Find the right zip file for your version.
 
-| | |
+| Zip file | Supported Minecraft versions |
 |---|---|
-| Minecraft | **1.20.1** (`pack_format` 15; zip label `1.20.1`) |
-| Namespace | `dragondrops` |
+| EnderDragonDrops-mc1.20.1.zip | 1.20.1 |
+| EnderDragonDrops-mc26.4.zip | 1.21.11 through 26.4 |
 
-Install the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases) (`EnderDragonDrops-mc1.20.1.zip`) into the world’s `datapacks` folder. Uninstall with `/function dragondrops:uninstall`.
+Download the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases) and install it into the world’s `datapacks` folder. Uninstall with `/function dragondrops:uninstall`.
 
 ## Test kit (not in the release zip)
 
-`test-kit/` — `/function eddtest:kit` for bow, crystals, portal frames. `/function eddtest:replay_defeat` in the End. See `test-kit/README.md`.
+`test-kit/` is a separate datapack for creative verification worlds. Drop it next to this pack (or unzip it) and run:
+
+```
+/function eddtest:kit
+```
+
+It gives an End Portal Brush, a one-shot Power bow, end crystals to respawn the dragon, and prints short instructions. See `test-kit/README.md`.
 
 ## Download
 
