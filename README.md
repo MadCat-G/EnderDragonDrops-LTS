@@ -2,11 +2,11 @@
 
 This is a data pack that lets players add extra rewards for defeating the Ender Dragon. After the fight, another dragon egg and an Elytra appear for players to collect. Vanilla only leaves an egg after the first kill. These rewards show up every time.
 
-This data pack is compatible with Minecraft versions 1.20.1 and 1.21.11 through 26.4. Find the right zip file for your version.
+This data pack is compatible with Minecraft versions 1.20 through 1.20.1 and 1.21.11 through 26.4. Find the right zip file for your version.
 
 | Zip file | Supported Minecraft versions |
 |---|---|
-| EnderDragonDrops-mc1.20.1.zip | 1.20.1 |
+| EnderDragonDrops-mc1.20.1.zip | 1.20 through 1.20.1 |
 | EnderDragonDrops-mc26.4.zip | 1.21.11 through 26.4 |
 
 Download the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases) and install it into the world’s `datapacks` folder. Uninstall with `/function dragondrops:uninstall`.
