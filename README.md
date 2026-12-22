@@ -1,16 +1,17 @@
 # Ender Dragon Drops (LTS)
 
-After the Ender Dragon dies, a dragon egg and an Elytra appear on the exit portal (with a short particle animation). Vanilla only places an egg on the first kill; this pack does it every time.
+This is a data pack that lets players add extra rewards for defeating the Ender Dragon. After the fight, another dragon egg and an Elytra appear for players to collect. Vanilla only leaves an egg after the first kill. These rewards show up every time.
 
-| | |
+This data pack is compatible with Minecraft versions 1.20.1 and 1.21.11 through 26.4. Find the right zip file for your version.
+
+| Zip file | Supported Minecraft versions |
 |---|---|
-| Minecraft | **1.21.11–26.4** (zip label `26.4`; see Releases for other targets as they ship) |
-| Namespace | `dragondrops` |
-| Legacy | [EnderDragonDropsV2-Data-Pack](https://github.com/MadCat-G/EnderDragonDropsV2-Data-Pack) (1.15–1.18) |
+| EnderDragonDrops-mc1.20.1.zip | 1.20.1 |
+| EnderDragonDrops-mc26.4.zip | 1.21.11 through 26.4 |
 
-Install the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases) into the world’s `datapacks` folder. Uninstall with `/function dragondrops:uninstall`.
+Download the zip from [Releases](https://github.com/MadCat-G/EnderDragonDrops-LTS/releases) and install it into the world’s `datapacks` folder. Uninstall with `/function dragondrops:uninstall`.
 
-More MadCat data packs: https://github.com/MadCat-G
+The earlier pack is [Ender Dragon Drops V2](https://github.com/MadCat-G/EnderDragonDropsV2-Data-Pack). More MadCat data packs: https://github.com/MadCat-G
 
 ## Test kit (not in the release zip)
 
