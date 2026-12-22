@@ -10,13 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: ruby/setup-ruby@v1
         with:
-          python-version: "3.x"
+          ruby-version: "3.3"
+          bundler-cache: true
       - name: Validate pack
-        run: python scripts/build.py check
+        run: ruby scripts/build.rb check
       - name: Build zip
-        run: python scripts/build.py build
+        run: ruby scripts/build.rb build
       - uses: actions/upload-artifact@v7
         with:
           name: datapack

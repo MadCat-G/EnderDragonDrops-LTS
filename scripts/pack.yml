@@ -1,0 +1,28 @@
+# What the release zip contains, and the folder names the checker expects.
+# Edit this file when a pack needs extra shipped paths or Minecraft renames a folder.
+# scripts/, .github/, release.json, CHANGELOG.md, Gemfile and this file stay out of the zip.
+
+include:
+  - pack.mcmeta
+  - pack.png
+  - data
+  - LICENSE
+  - LICENSE.md
+
+# Pack format 48 (Minecraft 1.21) renamed these folders.
+# Source: https://minecraft.wiki/w/Data_pack
+singular_format: 48
+folders:
+  functions: function
+  loot_tables: loot_table
+  recipes: recipe
+  advancements: advancement
+  predicates: predicate
+  item_modifiers: item_modifier
+  structures: structure
+  tags/functions: tags/function
+  tags/blocks: tags/block
+  tags/items: tags/item
+  tags/entity_types: tags/entity_type
+  tags/fluids: tags/fluid
+  tags/game_events: tags/game_event
